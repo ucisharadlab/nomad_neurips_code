@@ -18,9 +18,6 @@ vllm>=0.4.0
 # Gradient boosting (optional, gracefully handled)
 xgboost>=1.7.0
 
-# Visualization
-matplotlib>=3.7.0
-
 # Database
 psycopg2-binary>=2.9.0
 

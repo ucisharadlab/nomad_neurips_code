@@ -6,12 +6,13 @@ per-class quality guarantees on multiclass classification.
 
 This repository contains:
 
-- The NOMAD algorithm (offline cascade selection + online routing).
+- The NOMAD algorithm (offline cascade selection + online routing) and
+  its global / fixed-cascade ablations.
 - Eleven baselines from the cascade-routing and quality-guarantee literature.
 - Experiment runners for tabular, text, vision, and LLM-classification
-  datasets.
-- Analysis scripts that read per-experiment JSON outputs and produce the
-  paper's figures and tables.
+  datasets. Each runner writes one JSON per `(dataset, method, epsilon)`
+  triple containing per-fold per-class F1, macro-F1, cost, speedup, and
+  violation count.
 
 ## Installation
 
@@ -92,20 +93,6 @@ Methods supported (12): `nomad`, `nomad_global`, `nomad_fixed`, `role_model`,
 
 Epsilon-using methods: `nomad`, `cost_cascade`, `automix`, `cascade_routing`.
 Other methods ignore the `--epsilon` argument.
-
-## Producing figures and tables
-
-Once `results/` is populated for the datasets and methods you care about:
-
-```bash
-python experiments/analysis.py
-python experiments/generate_paper_figures.py
-```
-
-`analysis.py` writes LaTeX tables to `tables/` and aggregate plots to
-`figures/`. `generate_paper_figures.py` writes the qualitative / ablation
-figures to `figures/` (override the output directory with the
-`NOMAD_FIGURES` environment variable if needed).
 
 ## Tests
 

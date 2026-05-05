@@ -18,8 +18,6 @@ build/
 
 # Experiment outputs (regenerable from experiment runners)
 results/
-figures/
-tables/
 logs/
 
 # Cached portfolios + downloaded datasets
