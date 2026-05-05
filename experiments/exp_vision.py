@@ -303,8 +303,12 @@ def run_experiment(dataset, method, epsilon, n_folds, output_dir, db_conn=None):
         # For index-based datasets, switch wrapper split for test data
         test_split = "val" if dataset == "imagenet" else "test"
 
-        if method == "nomad":
-            cascade = NomadCascade(models=models, role_model_idx=role_model_idx, epsilon=epsilon)
+        if method in ("nomad", "nomad_global", "nomad_fixed"):
+            cascade = NomadCascade(
+                models=models, role_model_idx=role_model_idx, epsilon=epsilon,
+                safety_scope="global" if method == "nomad_global" else "per_class",
+                dynamic_reorder=method != "nomad_fixed",
+            )
             cascade.fit(X_vl, y_vl)  # val indices are from train split, wrappers already set
             # Switch to test split for prediction
             if ds_name is not None:

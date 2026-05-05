@@ -28,6 +28,7 @@ class NomadCascade:
         safety_scope: Literal["per_class", "global"] = "per_class",
         estimation_mode: Literal["conservative", "relaxed"] = "relaxed",
         pac_delta: float | None = 0.05,
+        dynamic_reorder: bool = True,
     ):
         self.models = models
         self.role_model_idx = role_model_idx
@@ -35,6 +36,22 @@ class NomadCascade:
         self.safety_scope = safety_scope
         self.estimation_mode = estimation_mode
         self.pac_delta = pac_delta
+        # When False, the cascade visits non-role models strictly in
+        # cheap-to-expensive order (still chain-safety filtered) instead of
+        # using per-input utility selection. This is the fixed-cascade
+        # ablation discussed in the paper.
+        self.dynamic_reorder = dynamic_reorder
+
+    def _next_model(self, available: list[int], belief: np.ndarray) -> int | None:
+        """Pick the next model to evaluate. Honours `dynamic_reorder`."""
+        if not available:
+            return None
+        if self.dynamic_reorder:
+            return ModelSelector.select_next_model(
+                available, self.exit_classes, belief, self.costs
+            )
+        # Fixed order: cheapest available, ties broken by index.
+        return min(available, key=lambda i: (self.costs[i], i))
 
         # Populated by fit()
         self.n_classes: int = 0
@@ -139,10 +156,7 @@ class NomadCascade:
         total_cost = 0.0
 
         while available:
-            # Select highest utility model
-            sel_idx = ModelSelector.select_next_model(
-                available, self.exit_classes, current_belief, self.costs
-            )
+            sel_idx = self._next_model(available, current_belief)
             if sel_idx is None:
                 break
 
@@ -214,9 +228,7 @@ class NomadCascade:
         chain_so_far = []
         tried = set()
         while available:
-            sel_idx = ModelSelector.select_next_model(
-                available, self.exit_classes, self.class_dist, self.costs
-            )
+            sel_idx = self._next_model(available, self.class_dist)
             if sel_idx is None:
                 break
             available.remove(sel_idx)

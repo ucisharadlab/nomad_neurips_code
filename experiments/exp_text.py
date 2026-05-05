@@ -274,9 +274,11 @@ def run_experiment(dataset, method, epsilon, n_folds, output_dir, db_conn=None):
         models = [wrapper for _, wrapper in portfolio]
         role_model_idx = len(models) - 1  # Most expensive = best quality
 
-        if method == "nomad":
+        if method in ("nomad", "nomad_global", "nomad_fixed"):
             cascade = NomadCascade(
-                models=models, role_model_idx=role_model_idx, epsilon=epsilon
+                models=models, role_model_idx=role_model_idx, epsilon=epsilon,
+                safety_scope="global" if method == "nomad_global" else "per_class",
+                dynamic_reorder=method != "nomad_fixed",
             )
             cascade.fit(X_vl, y_vl)
             preds, costs, _ = cascade.predict(X_test)

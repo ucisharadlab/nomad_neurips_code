@@ -1,63 +1,128 @@
+# Datasets supported by datasets/loader.py.
+# Each key is the string accepted by load_dataset() and by the
+# experiment runners' --dataset argument.
+#
+# Datasets are downloaded automatically on first use except where
+# auto_download is false; see the source URL in those cases.
+
 datasets:
-  banking77:
-    name: BANKING77
-    n_classes: 77
-    modality: text
-    source: "HuggingFace: PolyAI/banking77"
-    task: intent_classification
 
-  clinc150:
-    name: CLINC150
-    n_classes: 150
-    modality: text
-    source: "HuggingFace: clinc_oos (plus subset)"
-    task: intent_classification
-
-  ag_news:
-    name: AG News
-    n_classes: 4
-    modality: text
-    source: "HuggingFace: ag_news"
-    task: topic_classification
-
-  headlines:
-    name: HEADLINES (FPB)
-    n_classes: 3
-    modality: text
-    source: "HuggingFace: financial_phrasebank (sentences_allagree)"
-    task: sentiment_classification
-
-  cifar100:
-    name: CIFAR-100
-    n_classes: 100
-    modality: image
-    source: "torchvision: CIFAR100"
-    task: image_classification
-
-  nsl_kdd:
-    name: NSL-KDD
-    n_classes: 5
-    modality: tabular
-    source: "UNB (CSV download)"
-    task: network_intrusion_detection
-
-  unsw_nb15:
-    name: UNSW-NB15
-    n_classes: 10
-    modality: tabular
-    source: "UNSW (CSV download)"
-    task: network_intrusion_detection
-
+  # ---- Tabular ----
   uci_har:
     name: UCI HAR
     n_classes: 6
     modality: tabular
-    source: "UCI Machine Learning Repository"
     task: activity_recognition
+    source: "UCI: Human Activity Recognition Using Smartphones"
+    auto_download: false
+    manual_download_dir: datasets/data/uci_har/
+  pendigits:
+    name: pendigits
+    n_classes: 10
+    modality: tabular
+    task: digit_recognition
+    source: "OpenML: pendigits (sklearn fetch_openml)"
+  letter:
+    name: letter
+    n_classes: 26
+    modality: tabular
+    task: character_recognition
+    source: "OpenML: letter (sklearn fetch_openml)"
+  satimage:
+    name: satimage (Landsat)
+    n_classes: 6
+    modality: tabular
+    task: land_cover_classification
+    source: "OpenML: satimage (sklearn fetch_openml)"
+  nsl_kdd:
+    name: NSL-KDD
+    n_classes: 5
+    modality: tabular
+    task: network_intrusion_detection
+    source: "UNB CSV download"
+    auto_download: false
+    manual_download_dir: datasets/data/nsl_kdd/
+  unsw_nb15:
+    name: UNSW-NB15
+    n_classes: 10
+    modality: tabular
+    task: network_intrusion_detection
+    source: "UNSW CSV download"
+    auto_download: false
+    manual_download_dir: datasets/data/unsw_nb15/
 
-  ag_news_bert:
-    name: AG News (BERT)
+  # ---- Vision ----
+  cifar100:
+    name: CIFAR-100
+    n_classes: 100
+    modality: image
+    task: image_classification
+    source: "torchvision: CIFAR100"
+  imagenet:
+    name: ImageNet-1K (ILSVRC2012)
+    n_classes: 1000
+    modality: image
+    task: image_classification
+    source: "ILSVRC2012"
+    auto_download: false
+    manual_download_dir: datasets/data/imagenet/
+  food101:
+    name: Food-101
+    n_classes: 101
+    modality: image
+    task: image_classification
+    source: "torchvision / HuggingFace: food101"
+  cub200:
+    name: CUB-200-2011
+    n_classes: 200
+    modality: image
+    task: fine_grained_classification
+    source: "HuggingFace: cub200 (or paper site)"
+
+  # ---- Text encoder ----
+  ag_news:
+    name: AG News
     n_classes: 4
     modality: text
-    source: "HuggingFace: ag_news"
     task: topic_classification
+    source: "HuggingFace: ag_news"
+    notes: "LLM portfolio (Qwen / LLaMA)."
+  ag_news_bert:
+    name: AG News (encoder portfolio)
+    n_classes: 4
+    modality: text
+    task: topic_classification
+    source: "HuggingFace: ag_news"
+    notes: "Same corpus as ag_news; portfolio is DistilBERT through DeBERTa-v3."
+
+  # ---- Text intent / sentiment / knowledge ----
+  banking77:
+    name: BANKING77
+    n_classes: 77
+    modality: text
+    task: intent_classification
+    source: "HuggingFace: PolyAI/banking77"
+  clinc150:
+    name: CLINC150
+    n_classes: 150
+    modality: text
+    task: intent_classification
+    source: "HuggingFace: clinc_oos (plus subset)"
+  headlines:
+    name: HEADLINES (Financial PhraseBank)
+    n_classes: 3
+    modality: text
+    task: sentiment_classification
+    source: "HuggingFace: financial_phrasebank (sentences_allagree)"
+  dbpedia14:
+    name: DBpedia-14
+    n_classes: 14
+    modality: text
+    task: ontology_classification
+    source: "HuggingFace: dbpedia_14"
+  mmlu:
+    name: MMLU
+    n_classes: 4
+    modality: text
+    task: knowledge_qa
+    source: "HuggingFace: cais/mmlu (4 super-categories)"

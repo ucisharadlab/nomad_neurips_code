@@ -134,6 +134,9 @@ def _load_baseline(method_name: str, epsilon: float = 0.10) -> Baseline:
     if method_name == "moe":
         from baselines.moe import MixtureOfExperts
         return MixtureOfExperts()
+    if method_name == "c3po":
+        from baselines.c3po import C3PO
+        return C3PO()
     raise ValueError(f"Unknown method: {method_name}")
 
 
@@ -146,12 +149,21 @@ def _test_role_model_quality(models, role_model_idx, X_test, y_test, n_classes):
     return analyzer.per_class_f1_weighted(rm_cm, class_counts)
 
 
-def run_nomad(models, role_model_idx, epsilon, X_val, y_val, X_test, y_test, n_classes):
-    """Run NOMAD cascade and return evaluation metrics."""
+def run_nomad(models, role_model_idx, epsilon, X_val, y_val, X_test, y_test, n_classes,
+              safety_scope="per_class", dynamic_reorder=True):
+    """Run NOMAD cascade and return evaluation metrics.
+
+    safety_scope='global' selects the NOMAD-Global ablation (macro-F1
+    contract instead of per-class). dynamic_reorder=False selects the
+    NOMAD-Fixed ablation (cheap-to-expensive order with no per-input
+    reordering).
+    """
     cascade = NomadCascade(
         models=models,
         role_model_idx=role_model_idx,
         epsilon=epsilon,
+        safety_scope=safety_scope,
+        dynamic_reorder=dynamic_reorder,
     )
     cascade.fit(X_val, y_val)
 
@@ -222,9 +234,11 @@ def run_experiment(dataset, method, epsilon, n_folds, output_dir, db_conn=None):
         models = [wrapper for _, wrapper in portfolio]
         role_model_idx = select_role_model(models, X_vl, y_vl, n_classes)
 
-        if method == "nomad":
+        if method in ("nomad", "nomad_global", "nomad_fixed"):
             metrics = run_nomad(
-                models, role_model_idx, epsilon, X_vl, y_vl, X_test, y_test, n_classes
+                models, role_model_idx, epsilon, X_vl, y_vl, X_test, y_test, n_classes,
+                safety_scope="global" if method == "nomad_global" else "per_class",
+                dynamic_reorder=method != "nomad_fixed",
             )
         else:
             metrics = run_baseline(
