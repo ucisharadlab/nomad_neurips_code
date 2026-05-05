@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Build artifacts
+dist/
+build/
+
+# Experiment outputs (regenerable from experiment runners)
+results/
+figures/
+tables/
+logs/
+
+# Cached portfolios + downloaded datasets
+cache/
+datasets/data/
+
+# Large binary formats
+*.npz
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+
+# Secrets
+.env
+*.env
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo

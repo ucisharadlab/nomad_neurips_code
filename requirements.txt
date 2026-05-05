@@ -1,0 +1,28 @@
+# Core
+numpy>=1.24.0
+scipy>=1.10.0
+scikit-learn>=1.3.0
+pandas>=2.0.0
+
+# Deep learning (vision + text experiments)
+torch>=2.0.0
+torchvision>=0.15.0
+transformers>=4.30.0
+
+# HuggingFace datasets
+datasets>=2.14.0
+
+# LLM inference
+vllm>=0.4.0
+
+# Gradient boosting (optional, gracefully handled)
+xgboost>=1.7.0
+
+# Visualization
+matplotlib>=3.7.0
+
+# Database
+psycopg2-binary>=2.9.0
+
+# Utilities
+tqdm>=4.65.0

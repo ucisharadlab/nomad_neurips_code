@@ -1,0 +1,63 @@
+datasets:
+  banking77:
+    name: BANKING77
+    n_classes: 77
+    modality: text
+    source: "HuggingFace: PolyAI/banking77"
+    task: intent_classification
+
+  clinc150:
+    name: CLINC150
+    n_classes: 150
+    modality: text
+    source: "HuggingFace: clinc_oos (plus subset)"
+    task: intent_classification
+
+  ag_news:
+    name: AG News
+    n_classes: 4
+    modality: text
+    source: "HuggingFace: ag_news"
+    task: topic_classification
+
+  headlines:
+    name: HEADLINES (FPB)
+    n_classes: 3
+    modality: text
+    source: "HuggingFace: financial_phrasebank (sentences_allagree)"
+    task: sentiment_classification
+
+  cifar100:
+    name: CIFAR-100
+    n_classes: 100
+    modality: image
+    source: "torchvision: CIFAR100"
+    task: image_classification
+
+  nsl_kdd:
+    name: NSL-KDD
+    n_classes: 5
+    modality: tabular
+    source: "UNB (CSV download)"
+    task: network_intrusion_detection
+
+  unsw_nb15:
+    name: UNSW-NB15
+    n_classes: 10
+    modality: tabular
+    source: "UNSW (CSV download)"
+    task: network_intrusion_detection
+
+  uci_har:
+    name: UCI HAR
+    n_classes: 6
+    modality: tabular
+    source: "UCI Machine Learning Repository"
+    task: activity_recognition
+
+  ag_news_bert:
+    name: AG News (BERT)
+    n_classes: 4
+    modality: text
+    source: "HuggingFace: ag_news"
+    task: topic_classification
