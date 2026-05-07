@@ -1,8 +1,8 @@
 # NOMAD
 
-Reference implementation of NOMAD (Navigating Optimal Model Application for
-Data-streams), a framework for cost-optimal model cascades with provable
-per-class quality guarantees on multiclass classification.
+Reference implementation of NOMAD, a framework for cost-optimal model
+cascades with provable per-class quality guarantees on multiclass
+classification.
 
 This repository contains:
 
