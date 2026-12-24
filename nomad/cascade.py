@@ -42,17 +42,6 @@ class NomadCascade:
         # ablation discussed in the paper.
         self.dynamic_reorder = dynamic_reorder
 
-    def _next_model(self, available: list[int], belief: np.ndarray) -> int | None:
-        """Pick the next model to evaluate. Honours `dynamic_reorder`."""
-        if not available:
-            return None
-        if self.dynamic_reorder:
-            return ModelSelector.select_next_model(
-                available, self.exit_classes, belief, self.costs
-            )
-        # Fixed order: cheapest available, ties broken by index.
-        return min(available, key=lambda i: (self.costs[i], i))
-
         # Populated by fit()
         self.n_classes: int = 0
         self.confusion_matrices: dict[int, np.ndarray] = {}
@@ -63,6 +52,17 @@ class NomadCascade:
         self.costs: list[float] = []
         self.analyzer: ConfusionAnalyzer | None = None
         self.safety_checker: ChainSafetyChecker | None = None
+
+    def _next_model(self, available: list[int], belief: np.ndarray) -> int | None:
+        """Pick the next model to evaluate. Honours `dynamic_reorder`."""
+        if not available:
+            return None
+        if self.dynamic_reorder:
+            return ModelSelector.select_next_model(
+                available, self.exit_classes, belief, self.costs
+            )
+        # Fixed order: cheapest available, ties broken by index.
+        return min(available, key=lambda i: (self.costs[i], i))
 
     def fit(self, X_val: np.ndarray, y_val: np.ndarray):
         """Offline phase: compute confusion matrices, exit classes, passthrough probs."""
